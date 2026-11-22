@@ -1,0 +1,26 @@
+# Secretos y entornos virtuales
+.env
+venv/
+.venv/
+
+# Tokens y credenciales de Google OAuth / APIs
+*token*.json
+*client_secret*.json
+credentials*.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Bases de datos locales y vectores (ChromaDB)
+*.db
+*.db-*
+*.sqlite3
+**/chroma_db/
+helpdesk.db
+
+# Configuraciones de editor
+.vscode/
+.idea/
+
