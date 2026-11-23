@@ -157,7 +157,15 @@ Respuesta:"""
         
         try:
             response = self.llm.invoke(prompt.format(consulta=consulta, contexto=contexto))
-            return response.content.strip()
+            content = response.content
+            if isinstance(content, list):
+                content = "".join(
+                    p if isinstance(p, str) else p.get("text", "") if isinstance(p, dict) else str(p)
+                    for p in content
+                )
+            elif not isinstance(content, str):
+                content = str(content)
+            return content.strip()
         except Exception as e:
             return f"Error generando respuesta: {str(e)}"
     

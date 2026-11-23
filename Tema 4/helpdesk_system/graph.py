@@ -78,11 +78,20 @@ Responde solo con "automatico" o "escalado" y una breve justificación (máximo 
                 confianza=confianza
             ))
 
-            content = response.content.strip().lower()
+            content = response.content
+            if isinstance(content, list):
+                content = "".join(
+                    p if isinstance(p, str) else p.get("text", "") if isinstance(p, dict) else str(p)
+                    for p in content
+                )
+            elif not isinstance(content, str):
+                content = str(content)
 
-            if "automatico" in content or "automático" in content:
+            content_lower = content.strip().lower()
+
+            if "automatico" in content_lower or "automático" in content_lower:
                 categoria = "automatico"
-            elif "escalado" in content:
+            elif "escalado" in content_lower:
                 categoria = "escalado"
             else:
                 categoria = "automatico" if confianza >= 0.60 else "escalado"
@@ -91,7 +100,7 @@ Responde solo con "automatico" o "escalado" y una breve justificación (máximo 
                 "categoria": categoria,
                 "historial": [
                     f"Clasificación con contexto: {categoria}",
-                    f"Justificación: {response.content}"
+                    f"Justificación: {content.strip()}"
                 ]
             }
         except Exception as e:
